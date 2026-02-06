@@ -54,14 +54,13 @@ def main() -> None:
         default=int(os.getenv("PORT", "3000")),
         help="Port to bind to in HTTP mode (default: 3000)"
     )
-
+    
     parser.add_argument(
         "--stateless-http",
-        type=bool,
+        action="store_true",
         default=bool(os.getenv("MCP_STATELESS_HTTP", "false").lower() == "true"),
         help="Enable stateless HTTP mode (default: false)"
     )
-
     args = parser.parse_args()
 
     # Check environment variable for transport mode
